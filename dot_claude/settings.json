@@ -10,7 +10,7 @@
       "Bash(git log:*)",
       "Bash(git status)"
     ],
-    "deny": ["Bash(rm:*)"]
+    "deny": ["Bash(rm:*)", "EnterPlanMode", "ExitPlanMode", "NotebookEdit", "mcp__claude_ai_Google_Drive"]
   },
   "hooks": {
     "PostToolUse": [
@@ -28,7 +28,8 @@
   "enabledPlugins": {
     "expo@expo-plugins": true,
     "skill-creator@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true
+    "typescript-lsp@claude-plugins-official": true,
+    "cc-plugin-buddy@builtin": false
   },
   "extraKnownMarketplaces": {
     "expo-plugins": {
