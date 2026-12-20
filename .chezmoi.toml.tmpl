@@ -33,13 +33,6 @@
 {{-   $hostname = promptStringOnce . "hostname" "hostname (default: e-dang)" "e-dang" -}}
 {{- end -}}
 
-{{- $global_vault_path := "" -}}
-{{- if (hasKey . "global_vault_path") -}}
-{{-   $global_vault_path = .global_vault_path -}}
-{{- else -}}
-{{-   $global_vault_path = promptStringOnce . "global_vault_path" "global vault path (leave empty if none)" "" -}}
-{{- end -}}
-
 {{- $df_editor := "" -}}
 {{- if (hasKey . "df_editor") -}}
 {{-   $df_editor = .df_editor -}}
@@ -54,6 +47,5 @@ pager = ""
     email = {{ $email | quote }}
     profile = {{ $profile | quote }}
     hostname = {{ $hostname | quote }}
-    global_vault_path = {{ $global_vault_path | quote }}
     df_editor = {{ $df_editor | quote }}
     is_work = {{ $is_work }}

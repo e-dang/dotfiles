@@ -34,3 +34,10 @@ alias dockerkill='docker kill $(docker ps -aq)'
 alias dockerclean='docker system prune -a && docker volume prune -a'
 
 alias reload='source ~/.zshrc'
+
+# Copy dotfiles repository path to clipboard
+{{ if eq .chezmoi.os "darwin" -}}
+alias dfpath='chezmoi source-path | tr -d "\n" | pbcopy'
+{{ else if eq .chezmoi.os "linux" -}}
+alias dfpath='chezmoi source-path | tr -d "\n" | xclip -selection clipboard'
+{{ end -}}
